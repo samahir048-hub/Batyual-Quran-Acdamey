@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baytul Quran Academy</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./WhatsApp_Image_2025-10-01_at_08.17.57_8225b1f5-removebg-preview.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <style>
+    :root {
+      --primary: #003366;
+      --primary-light: #004080;
+      --secondary: #d4af37;
+      --light: #f8f9fa;
+      --dark: #333;
+      --accent: #2e8b57;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+    
+    header {
+      background: linear-gradient(rgba(0, 51, 102, 0.4), rgba(0, 64, 128, 0.5)), url('./background.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 4rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .header-content {
+      max-width: 800px;
+      margin: 0 auto;
+      z-index: 2;
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      margin-bottom: 1rem;
+    }
+    
+    header p {
+      font-size: 1.5rem;
+      margin-top: 0.5rem;
+      opacity: 0.95;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--secondary) 0%, #e6c158 100%);
+      color: var(--primary);
+      padding: 1rem 2.5rem;
+      margin-top: 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    
+    nav {
+      background: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0 1rem;
+    }
+    
+    .nav-logo {
+      display: flex;
+      align-items: center;
+    }
+    
+    .nav-logo img {
+      height: 50px;
+      width: auto;
+      margin-right: 10px;
+    }
+    
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 1rem 1.5rem;
+      display: block;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+    }
+    
+    nav a:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--secondary);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    nav a:hover::after {
+      width: 80%;
+    }
+    
+    section {
+      padding: 5rem 1rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    h2 {
+      color: var(--primary);
+      margin-bottom: 2rem;
+      border-bottom: 3px solid var(--secondary);
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 2.2rem;
+    }
+    
+    .section-intro {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 3rem;
+      font-size: 1.2rem;
+      color: #555;
+    }
+    
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .course-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .course-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .course-image {
+      height: 200px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .course-content {
+      padding: 1.5rem;
+    }
+    
+    .course-content h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1.4rem;
+    }
+    
+    .course-content p {
+      color: #666;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    
+    .course-features {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+    }
+    
+    .course-features li {
+      padding: 0.3rem 0;
+      color: #555;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    
+    .course-features li::before {
+      content: "✓";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    
+    .course-button {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+    }
+    
+    .course-button:hover {
+      background: var(--primary-light);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    
+    .about-image {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .about-text p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    
+    .qualifications {
+      margin-top: 2rem;
+    }
+    
+    .qualifications h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    
+    .qualifications ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .qualifications li {
+      padding: 0.5rem 0;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    
+    .qualifications li::before {
+      content: "•";
+      color: var(--secondary);
+      position: absolute;
+      left: 0;
+      font-size: 1.5rem;
+    }
+    
+    form {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    form label {
+      display: block;
+      margin-top: 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    
+    form input, form select, form textarea, form button {
+      width: 100%;
+      padding: 0.9rem;
+      margin-top: 0.5rem;
+      border: 2px solid #e1e5e9;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    form input:focus, form select:focus, form textarea:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+    }
+    
+    form button {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      cursor: pointer;
+      margin-top: 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    
+    form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 51, 102, 0.3);
+    }
+    
+    form button:disabled {
+      background: #6c757d;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+      border: 1px solid #c3e6cb;
+      display: none;
+    }
+    
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+      border: 1px solid #f5c6cb;
+      display: none;
+    }
+    
+    footer {
+      text-align: center;
+      background: var(--primary);
+      color: #fff;
+      padding: 2.5rem 1rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .social-links {
+      margin: 1.5rem 0;
+    }
+    
+    .social-links a {
+      display: inline-block;
+      color: white;
+      background: var(--primary-light);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      line-height: 40px;
+      margin: 0 0.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: var(--secondary);
+      transform: translateY(-5px);
+    }
+    
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 10px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .contact-card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+    
+    .contact-card h3 {
+      color: var(--primary);
+      margin-top: 0;
+    }
+    
+    .auto-email-notice {
+      background: #e7f3ff;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      border-left: 4px solid var(--primary);
+      text-align: center;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+      
+      header p {
+        font-size: 1.2rem;
+      }
+      
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      nav {
+        flex-direction: column;
+        padding: 1rem;
+      }
+      
+      .nav-logo {
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+
+<header>
+  <div class="header-content">
+    <h1>Baytul Quran Academy</h1>
+    <p class="tagline">Qur'an Learning with Expertise in Tajweed, Nazra, Qira'at & Hifz</p>
+    <a href="#register" class="cta-button">Start Your Journey Today</a>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-logo">
+    <!-- Placeholder for your logo - replace with your actual logo -->
+    <img src="./WhatsApp_Image_2025-10-01_at_08.17.57_8225b1f5-removebg-preview.png" alt="Baytul Quran Academy Logo">
+    <span style="color: white; font-weight: bold; font-size: 1.2rem;">Baytul Quran</span>
+  </div>
+  <div class="nav-links">
+    <a href="#courses">Courses</a>
+    <a href="#about">About Me</a>
+    <a href="#register">Register</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="courses" class="courses">
+  <h2>Our Courses</h2>
+  <p class="section-intro">We offer comprehensive Quranic education with personalized attention to help you achieve your spiritual and educational goals.</p>
+  
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-image" style="background-image: url('./tajweed.jpg')"></div>
+      <div class="course-content">
+        <h3>Tajweed</h3>
+        <p>Master the rules of Qur'anic recitation with proper pronunciation and articulation.</p>
+        <ul class="course-features">
+          <li>Correct pronunciation of Arabic letters</li>
+          <li>Rules of Noon Sakinah & Tanween</li>
+          <li>Madd (elongation) rules</li>
+          <li>Practical recitation sessions</li>
+        </ul>
+        <a href="#register" class="course-button">Enroll Now</a>
+      </div>
+    </div>
+    
+    <div class="course-card">
+      <div class="course-image" style="background-image: url('./nazra.jpg')"></div>
+      <div class="course-content">
+        <h3>Nazra</h3>
+        <p>Learn basic Qur'an reading with fluency and accuracy from qualified instructors.</p>
+        <ul class="course-features">
+          <li>Arabic alphabet recognition</li>
+          <li>Basic reading skills</li>
+          <li>Fluency development</li>
+          <li>Quranic vocabulary</li>
+        </ul>
+        <a href="#register" class="course-button">Enroll Now</a>
+      </div>
+    </div>
+    
+    <div class="course-card">
+      <div class="course-image" style="background-image: url('./hifz.jpg')"></div>
+      <div class="course-content">
+        <h3>Qira'at</h3>
+        <p>Study the ten recognized modes of Qur'anic recitation with authentic chains of transmission.</p>
+        <ul class="course-features">
+          <li>10 authentic Qira'at</li>
+          <li>Historical background</li>
+          <li>Practical application</li>
+          <li>Certification available</li>
+        </ul>
+        <a href="#register" class="course-button">Enroll Now</a>
+      </div>
+    </div>
+    
+    <div class="course-card">
+      <div class="course-image" style="background-image: url('./qiraat.jpg')"></div>
+      <div class="course-content">
+        <h3>Hifz</h3>
+        <p>Complete memorization of the Holy Qur'an with personalized revision plans and support.</p>
+        <ul class="course-features">
+          <li>Personalized memorization plan</li>
+          <li>Regular revision schedule</li>
+          <li>Memorization techniques</li>
+          <li>Completion certificate</li>
+        </ul>
+        <a href="#register" class="course-button">Enroll Now</a>
+      </div>
+    </div>
+    
+    <div class="course-card">
+      <div class="course-image" style="background-image: url('./tarjma-tafseer.jpg')"></div>
+      <div class="course-content">
+        <h3>Translation & Tafsir</h3>
+        <p>Understand the meaning and context of the Qur'an through comprehensive translation and exegesis.</p>
+        <ul class="course-features">
+          <li>Word-by-word translation</li>
+          <li>Contextual explanations</li>
+          <li>Thematic studies</li>
+          <li>Practical applications</li>
+        </ul>
+        <a href="#register" class="course-button">Enroll Now</a>
+      </div>
+    </div>
+    
+    <div class="course-card">
+      <div class="course-image" style="background-image: url('./dua.jpg')"></div>
+      <div class="course-content">
+        <h3>Islamic Duas & Supplications</h3>
+        <p>Learn authentic duas from the Qur'an and Sunnah for daily life and special occasions.</p>
+        <ul class="course-features">
+          <li>Daily duas</li>
+          <li>Special occasion prayers</li>
+          <li>Proper pronunciation</li>
+          <li>Meaning and context</li>
+        </ul>
+        <a href="#register" class="course-button">Enroll Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h2>About Soham</h2>
+  <div class="about-content">
+    <div class="about-image">
+      <img src="./soham.jpg" alt="Soham - Quran Teacher">
+    </div>
+    <div class="about-text">
+      <p>All praise is due to Allah — by His grace and mercy, I am a Hafiz of the Qur'an, and every year I lead Taraweeh prayers in the mosque, reciting the entire Qur'an. Alongside this, I also deliver Friday sermons and conduct study circles (dars), Alhamdulillah.</p>
+      <p>From Jamia Salfia, I have completed Tajweed (rules of Qur'anic recitation) and Qira'at Sab'ah Asharah (the ten recognized modes of Qur'anic recitation).</p>
+      
+      <div class="qualifications">
+        <h3>Qualifications & Expertise</h3>
+        <ul>
+          <li>Hafiz of the Holy Quran</li>
+          <li>Certified in Tajweed and Qira'at</li>
+          <li>Completed study of Bulugh al-Maram and Mishkat al-Masabih</li>
+          <li>Studied Sunan al-Nasa'i and Sunan Abi Dawood with translation and explanation</li>
+          <li>Comprehensive knowledge of Quranic translation and tafsir</li>
+          <li>Proficient in Arabic sciences and disciplines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="register" class="register">
+  <h2>Student Registration</h2>
+  
+  <div class="auto-email-notice">
+    <strong><i class="fa fa-envelope-square" aria-hidden="true"></i> Instant Confirmation:</strong> You'll receive a welcome email immediately after registration!
+  </div>
+  
+  <form id="registrationForm">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" required placeholder="Enter your full name" />
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" required placeholder="Enter your email address" />
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number" />
+
+    <label for="course">Select Course</label>
+    <select id="course" name="course" required>
+      <option value="">--Choose a course--</option>
+      <option value="Tajweed">Tajweed</option>
+      <option value="Nazra">Nazra</option>
+      <option value="Qira'at">Qira'at</option>
+      <option value="Hifz">Hifz</option>
+      <option value="Translation & Tafsir">Translation & Tafsir</option>
+      <option value="Islamic Duas & Supplications">Islamic Duas & Supplications</option>
+    </select>
+
+    <label for="message">Additional Message (Optional)</label>
+    <textarea id="message" name="message" rows="4" placeholder="Any specific requirements or questions..."></textarea>
+
+    <button type="submit" id="submitBtn">
+      Register Now
+    </button>
+  </form>
+  
+  <div id="successMessage" class="success-message">
+    ✅ Thank you for registering! <strong>Check your email for welcome message.</strong> We will contact you within 24 hours to start your classes. JazakAllah Khair!
+  </div>
+  
+  <div id="errorMessage" class="error-message">
+    ❌ There was an error submitting your registration. Please try again or contact us directly at 03226383126.
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Information</h2>
+  <div class="contact-info">
+    <div class="contact-card">
+      <i class="fas fa-phone-alt fa-2x" style="color: var(--primary); margin-bottom: 1rem;"></i>
+      <h3><i class="fa fa-phone-square" aria-hidden="true"></i> Phone</h3>
+      <p><strong>03226383126</strong></p>
+      <p>Available for calls and WhatsApp</p>
+    </div>
+    <div class="contact-card">
+      <i class="fas fa-envelope fa-2x" style="color: var(--primary); margin-bottom: 1rem;"></i>
+      <h3><i class="fa fa-envelope-square" aria-hidden="true"></i> Email</h3>
+      <p><strong><a href="mailto:hafizsoham126@gmail.com">hafizsoham126@gmail.com</a></strong></p>
+      <p>Response within 24 hours</p>
+    </div>
+    <div class="contact-card">
+      <i class="fas fa-clock fa-2x" style="color: var(--primary); margin-bottom: 1rem;"></i>
+      <h3><i class="fa fa-clock-o" aria-hidden="true"></i>  Availability</h3>
+      <p><strong>Flexible Timings</strong></p>
+      <p>Online & In-person classes available</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <h3>Baytul Quran Academy</h3>
+    <p>Dedicated to teaching the Holy Quran with authenticity and excellence</p>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2025 Baytul Quran Academy | Designed with ❤ for the sake of Allah</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+  // Initialize EmailJS
+  emailjs.init("uRVSAo4sGe2hkktja");
+
+  document.getElementById('registrationForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    
+    const submitBtn = document.getElementById('submitBtn');
+    const originalText = submitBtn.innerHTML;
+    
+    // Show loading state
+    submitBtn.innerHTML = '<span class="loading"></span> Processing...';
+    submitBtn.disabled = true;
+    
+    // Get form data
+    const formData = {
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value,
+      course: document.getElementById('course').value,
+      message: document.getElementById('message').value,
+      timestamp: new Date().toLocaleString()
+    };
+    
+    // Send notification to YOU (admin)
+    emailjs.send('service_nuw81jb', 'template_cocahyw', formData)
+      .then(function(response) {
+        console.log('Admin notification sent!');
+        
+        // ALSO send welcome email to STUDENT
+        return emailjs.send('service_nuw81jb', 'template_2rnktcg', {
+          to_name: formData.name,
+          to_email: formData.email,
+          course: formData.course,
+          phone: formData.phone,
+          timestamp: formData.timestamp
+        });
+      })
+      .then(function(response) {
+        console.log('Welcome email sent to student!');
+        
+        // Show success message
+        document.getElementById('successMessage').style.display = 'block';
+        document.getElementById('errorMessage').style.display = 'none';
+        document.getElementById('registrationForm').reset();
+      })
+      .catch(function(error) {
+        console.log('Error:', error);
+        document.getElementById('errorMessage').style.display = 'block';
+        document.getElementById('successMessage').style.display = 'none';
+      })
+      .finally(function() {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      });
+  });
+</script>
+
+</body>
+</html>
